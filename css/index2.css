@@ -1,0 +1,1124 @@
+/* 🌐 Base Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #f9fafc;
+  display: flex;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: #222;
+}
+
+/* 🔹 Header */
+.header1 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background: linear-gradient(180deg, #007aff, #9b4dff);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 25px;
+  color: #fff;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.header1 .logo {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.header1 .menu-toggle {
+  font-size: 24px;
+  cursor: pointer;
+  display: none;
+}
+
+/* 🔹 Sidebar */
+.sidebar {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  width: 220px;
+  height: calc(100vh - 60px);
+  background: linear-gradient(180deg, #007aff, #9b4dff);
+  color: #fff;
+  padding: 25px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: transform 0.3s ease;
+}
+
+.sidebar.hidden {
+  transform: translateX(-100%);
+}
+
+.sidebar .menu {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sidebar .menu li {
+  font-size: 15px;
+  cursor: pointer;
+  opacity: 0.9;
+  transition: 0.3s;
+}
+
+.sidebar .menu li:hover {
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+/* 🔹 Main Content */
+.main {
+  flex: 1;
+  margin-left: 220px;
+  margin-top: 70px;
+  padding: 25px 30px;
+  transition: margin-left 0.3s ease;
+  width: calc(100% - 220px);
+}
+
+.sidebar.hidden ~ .main {
+  margin-left: 0;
+}
+
+/* 🔹 Overview Cards */
+.overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+.card p {
+  color: #888;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.card h2 {
+  font-size: 20px;
+  color: #333;
+}
+
+/* 🔹 Chart Section */
+.charts {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+.chart-container {
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  height: 340px;
+}
+
+/* 🔹 Responsive Media Queries */
+
+/* 💻 Laptop (≤1200px) */
+@media (max-width: 1200px) {
+  .main {
+    width: 125%;
+  }
+
+  .overview {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+
+  .charts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* 💻 Tablet (≤992px) */
+@media (max-width: 992px) {
+  .sidebar {
+    width: 180px;
+    padding: 15px;
+  }
+
+  .main {
+    margin-left: 180px;
+    width: 120%;
+  }
+
+  .overview {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+  }
+
+  .chart-container {
+    height: 280px;
+  }
+
+  .charts {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 📱 Mobile (≤768px) */
+@media (max-width: 768px) {
+  .header1 .menu-toggle {
+    display: block;
+  }
+
+  .sidebar {
+    transform: translateX(-100%);
+    position: fixed;
+    top: 60px;
+    left: 0;
+    width: 200px;
+    height: calc(100vh - 60px);
+    z-index: 999;
+  }
+
+  .sidebar.show {
+    transform: translateX(0);
+  }
+
+  .main {
+    margin-left: 0;
+    width: 100%;
+    margin-top: 70px;
+    padding: 20px;
+  }
+
+  .overview {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+
+  .card h2 {
+    font-size: 18px;
+  }
+
+  .card p {
+    font-size: 12px;
+  }
+}
+
+/* 📱 Small Mobile (≤480px) */
+@media (max-width: 480px) {
+  .sidebar {
+    width: 170px;
+    padding: 12px;
+  }
+
+  .main {
+    padding: 15px;
+  }
+
+  .card {
+    padding: 12px;
+  }
+
+  .card h2 {
+    font-size: 16px;
+  }
+
+  .chart-container {
+    height: 240px;
+  }
+
+  .overview {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+
+
+
+
+/*sidebar*/
+
+/* Header & Sidebar always visible for big screens */
+.header1 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background: linear-gradient(180deg, #007aff, #9b4dff);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 25px;
+  color: #fff;
+  z-index: 1000;
+}
+
+.sidebar {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  width: 220px;
+  height: calc(100vh - 60px);
+  background: linear-gradient(180deg, #007aff, #9b4dff);
+  color: #fff;
+  padding: 25px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: transform 0.3s ease;
+}
+
+/* Mobile / small screens */
+@media (max-width: 768px) {
+  .header1 {
+    padding: 0 15px;
+    height: 50px; /* smaller header for mobile */
+  }
+
+  .sidebar {
+    transform: translateX(-100%);
+    width: 200px;
+    top: 50px; /* header height */
+    height: calc(100vh - 50px);
+    z-index: 999;
+  }
+
+  .sidebar.show {
+    transform: translateX(0);
+  }
+
+  .main {
+    margin-left: 0 !important;
+    padding: 15px;
+    transform: scale(1);
+    width: 100%;
+  }
+}
+
+/********************************************************/
+
+/* Mobile / small screens */
+@media (max-width: 768px) {
+  .header1 {
+    height: 50px; /* header smaller */
+    padding: 0 15px;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 50px; /* header height */
+    left: 0;
+    width: 200px;
+    height: calc(100vh - 50px);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+    z-index: 999;
+  }
+
+  .sidebar.show {
+    transform: translateX(0); /* slide in when toggle active */
+  }
+
+  .main {
+    margin-left: 0 !important;
+    margin-top: 50px; /* header height */
+    padding: 15px;
+    transform: scale(1);
+    width: 100%;
+  }
+}
+
+.logo1 {
+  display: flex;
+  align-items: center;  /* vertically center the image */
+  justify-content: flex-start;  /* push to left */
+  padding: 10px 20px;
+}
+
+.logo1 img {
+  width: 150px;   /* control logo size */
+  height: auto;
+}
+
+/*icon menu*********************/
+
+/* --- Top Right Icon Bar --- */
+.top-icons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.icon-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon {
+  width: 34px;
+  height: 34px;
+  border: 2px solid rgba(255,255,255,0.6);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 15px;
+  position: relative;
+  background: rgba(255,255,255,0.1);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.icon:hover {
+  background: rgba(255,255,255,0.25);
+  transform: scale(1.05);
+}
+
+.icon.profile {
+  font-weight: 600;
+  font-size: 14px;
+  border: 2px solid rgba(255,255,255,0.8);
+  background: transparent;
+  color: white;
+}
+
+.dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 8px;
+  height: 8px;
+  background: #28ff83;
+  border-radius: 50%;
+  border: 1px solid white;
+}
+
+/*icon css*/
+.icon {
+  color: #bbb; /* default color */
+  font-size: 24px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.icon.active {
+  color: #00c3ff; /* active color (তুমি চাইলে পরিবর্তন করতে পারো) */
+}
+
+.icon:hover {
+  color: #00a6d6; /* hover color */
+}
+
+/*new color*/
+
+/* 🔹 Sidebar: vertical gradient (top → bottom) */
+.sidebar {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  width: 220px;
+  height: calc(100vh - 60px);
+  background: linear-gradient(180deg, #d9b3ff, #6e3bd6); /* top light purple → bottom deep purple */
+  color: #fff;
+  padding: 25px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: transform 0.3s ease;
+}
+
+/* Mobile / small screens sidebar gradient */
+@media (max-width: 768px) {
+  .sidebar {
+    background: linear-gradient(180deg, #d9b3ff, #6e3bd6);
+  }
+}
+
+/* 🔹 Header1: horizontal gradient (left → right) */
+.header1 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background: linear-gradient(90deg, #d9b3ff, #6e3bd6); /* left light purple → right deep purple */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 25px;
+  color: #fff;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* Mobile / small screens header gradient */
+@media (max-width: 768px) {
+  .header1 {
+    height: 50px;
+    padding: 0 15px;
+    background: linear-gradient(90deg, #d9b3ff, #6e3bd6);
+  }
+}
+
+/* 🔹 Logo container */
+.logo1 {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 10px 20px;
+}
+
+.logo1 img {
+  width: 150px;
+  height: auto;
+  object-fit: contain; /* ensure logo looks good inside gradient */
+}
+
+/*click here to switch css*/
+/* Light/Dark mode toggle */
+body.dark-mode {
+  background: #222;
+  color: #fff;
+  transition: 0.3s;
+}
+
+.switch-btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #6e3bd6;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.3s;
+}
+
+.switch-btn:hover {
+  background: #5a2fb5;
+}
+
+
+
+/*new purple gradient color star*/
+/* 🌈 Global Gradient Theme Update */
+
+/* 🔹 Header (left → right gradient) */
+.header1 {
+  background: linear-gradient(to right, #8E2DE2, #FF6FD8);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* 🔹 Sidebar (top → bottom gradient) */
+.sidebar {
+  background: linear-gradient(to bottom, #8E2DE2, #FF6FD8);
+  color: #fff;
+}
+
+/* 🔹 Cards inside dashboard (soft violet gradient) */
+.card {
+  background: linear-gradient(135deg, #C9A7EB, #EAD9FF);
+  color: #333;
+  border: none;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+/* 🔹 Main Content Area Background */
+.main {
+  background: #F9F9FB; /* or white for extra contrast */
+}
+
+/* 🔹 Dark mode variation (optional) */
+body.dark-mode {
+  background: linear-gradient(to bottom, #2b0b60, #4c1c82);
+  color: #fff;
+}
+
+.switch-btn {
+  background: linear-gradient(to right, #8E2DE2, #FF6FD8);
+}
+.switch-btn:hover {
+  background: linear-gradient(to right, #7c21c7, #ff5fcf);
+}
+
+/* 📱 Mobile view gradient consistency */
+@media (max-width: 768px) {
+  .header1 {
+    background: linear-gradient(to right, #8E2DE2, #FF6FD8);
+  }
+  .sidebar {
+    background: linear-gradient(to bottom, #8E2DE2, #FF6FD8);
+  }
+}
+
+/*new purple gradient color end*/
+
+
+/*icon color fix css start*/
+/* 🔹 Top Header Icons Gradient Style */
+.icon {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  background: linear-gradient(135deg, #8E2DE2, #FF6FD8);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+/* Hover effect — slightly brighter */
+.icon:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+
+/* Profile icon variation (bordered circle) */
+.icon.profile {
+  background: transparent;
+  border: 2px solid transparent;
+  background-image: linear-gradient(#fff, #fff), linear-gradient(135deg, #8E2DE2, #FF6FD8);
+  background-origin: border-box;
+  background-clip: content-box, border-box;
+  color: white;
+}
+
+/* Active (clicked) state */
+.icon.active {
+  background: linear-gradient(135deg, #7b1fd6, #ff57d0);
+  transform: scale(1.05);
+}
+
+/* Notification dot keeps its color */
+.dot {
+  background: #28ff83;
+  border: 1px solid white;
+}
+
+/*icon color fix css end*/
+.icon.profile {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+  color: #fff; /* ✅ Make sure text is white */
+  background: linear-gradient(135deg, #8E2DE2, #FF6FD8); /* purple → pink */
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none; /* remove any transparent borders */
+}
+.icon.profile:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(142, 45, 226, 0.5);
+}
+
+/*icon color*/
+/* 🔹 General Icon Style (Deep Purple Theme) */
+.icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  background: #6e3bd6; /* 🎯 deep purple */
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  border: none;
+}
+
+/* Hover effect */
+.icon:hover {
+  background: #5a2fb5; /* slightly darker purple on hover */
+  transform: scale(1.1);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+
+/* 🔹 Profile Icon (RN) */
+.icon.profile {
+  width: 25px;
+  height: 25px;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  background: #6e3bd6; /* same deep purple */
+  color: #fff;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+}
+
+/* Notification dot stays green */
+.dot {
+  background: #28ff83;
+  border: 1px solid white;
+}
+
+/*toal customer*/
+
+
+/* ❌ Remove this if exists */
+.card {
+  display: none;
+}
+ /*************************************************/
+
+ /* 🌐 Base Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* 🌈 Theme variables */
+:root {
+  --primary-color: #6e3bd6;      /* Deep Purple for icons/cards */
+  --primary-dark: #5a2fb5;       /* Hover color */
+  --text-light: #fff;
+  --text-dark: #222;
+}
+
+/* 🔹 Body */
+body {
+  background: #f9fafc;
+  display: flex;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--text-dark);
+}
+
+/* 🔹 Header */
+.header1 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background: linear-gradient(90deg, #8E2DE2, #FF6FD8);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 25px;
+  color: var(--text-light);
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* 🔹 Sidebar */
+.sidebar {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  width: 220px;
+  height: calc(100vh - 60px);
+  background: linear-gradient(to bottom, #8E2DE2, #FF6FD8);
+  color: var(--text-light);
+  padding: 25px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: transform 0.3s ease;
+}
+
+.sidebar.hidden {
+  transform: translateX(-100%);
+}
+
+/* 🔹 Main Content */
+.main {
+  flex: 1;
+  margin-left: 220px;
+  margin-top: 70px;
+  padding: 25px 30px;
+  width: calc(100% - 220px);
+  transition: margin-left 0.3s ease;
+  overflow-y: auto; /* important for small screens */
+}
+
+.sidebar.hidden ~ .main {
+  margin-left: 0;
+}
+
+/* 🔹 Overview Cards */
+.overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.card {
+  background: linear-gradient(135deg, #C9A7EB, #EAD9FF);
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  transition: 0.3s;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+.card p {
+  color: #888;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.card h2 {
+  font-size: 20px;
+  color: #333;
+}
+
+/* 🔹 Icons (auto themed) */
+.icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  /*background: var(--primary-color);*/
+  color: var(--text-light);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  border: none;
+}
+
+.icon:hover {
+  background: var(--primary-dark);
+  transform: scale(1.1);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+
+.icon.profile {
+  width: 23px;  /* your requested size */
+  height: 23px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  background: var(--primary-color);
+  color: var(--text-light);
+}
+
+/* Notification dot */
+.dot {
+  background: #28ff83;
+  border: 1px solid var(--text-light);
+}
+
+/* 🔹 Responsive Media Queries */
+
+/* Tablet / Mobile */
+@media (max-width: 768px) {
+  .header1 {
+    height: 50px;
+    padding: 0 15px;
+  }
+
+  .sidebar {
+    width: 200px;
+    top: 50px;
+    height: calc(100vh - 50px);
+    transform: translateX(-100%);
+    z-index: 999;
+  }
+
+  .sidebar.show {
+    transform: translateX(0);
+  }
+
+  .main {
+    margin-left: 0 !important;
+    width: 100%;
+    padding: 15px;
+    margin-top: 50px;
+  }
+
+  .overview {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+  }
+
+  .card h2 {
+    font-size: 18px;
+  }
+
+  .card p {
+    font-size: 12px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .sidebar {
+    width: 170px;
+    padding: 12px;
+  }
+
+  .main {
+    padding: 15px;
+
+  }
+
+  .overview {
+    grid-template-columns: 1fr; /* one card per row */
+    gap: 12px;
+  }
+
+  .card {
+    padding: 12px;
+  }
+
+  .card h2 {
+    font-size: 16px;
+  }
+}
+
+/*Rn icon*/
+
+/* Header Icons */
+.icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px; /* adjust font size */
+  background: var(--primary-color);
+  color: var(--text-light);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Profile Icon RN */
+.icon.profile {
+  width: 34px;      /* same as other icons */
+  height: 34px;     /* same as other icons */
+  font-size: 14px;  /* slightly smaller text to fit */
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--primary-color);
+  color: var(--text-light);
+}
+/*tab button css*/
+.tabs {
+  display: flex;
+  gap: 20px; /* text গুলোর মাঝে gap */
+  border-bottom: 2px solid #ccc; /* light bottom line for container */
+  margin-bottom: 20px;
+}
+
+.tab {
+  background: none; /* button look না দিয়ে text only */
+  border: none;
+  padding: 8px 0;
+  font-size: 16px;
+  cursor: pointer;
+  position: relative;
+  color: #333;
+  outline: none;
+  transition: color 0.3s;
+}
+
+/*Summary css start*/
+.tabs {
+  display: flex;
+  gap: 40px; /* Summary & Rebilling এর মধ্যে space */
+  margin-bottom: 20px;
+}
+
+.tab {
+  background: none;        /* button look না দিয়ে text-only */
+  border: none;
+  padding: 8px 0;
+  font-size: 16px;
+  cursor: pointer;
+  position: relative;      /* underline position জন্য */
+  color: #333;
+  outline: none;
+  transition: color 0.3s;
+}
+
+/* Underline only for active tab */
+.tab.active::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;            /* underline নিচে */
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: #6e3bd6;     /* deep purple underline */
+  border-radius: 2px;
+}
+
+/* Hover effect (optional) */
+.tab:hover {
+  color: #6e3bd6;
+}
+
+
+
+
+/*header sidebar look like same css start*/
+/*header sidebar look like same css start*/
+/* 🔹 Fix header-sidebar alignment gap */
+.header1 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  margin: 0;
+  padding: 0 25px;
+  border: none;
+  background: linear-gradient(90deg, #8E2DE2, #FF6FD8);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #fff;
+  z-index: 1000;
+  box-shadow: none; /* optional: remove small shadow gap line */
+}
+
+/* Sidebar flush with header — no gap */
+.sidebar {
+  position: fixed;
+  top: 0; /* changed from 60px → 0 */
+  left: 0;
+  width: 220px;
+  height: 100vh; /* full height */
+  background: linear-gradient(to bottom, #8E2DE2, #FF6FD8);
+  color: #fff;
+  padding: 85px 20px 25px; /* push content below header (60px + 25px) */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: transform 0.3s ease;
+}
+
+/* Make sure main content adjusts properly */
+.main {
+  margin-left: 220px;
+  margin-top: 60px;
+  width: calc(100% - 220px);
+  padding: 25px 30px;
+  transition: margin-left 0.3s ease;
+}
+
+/* Mobile view */
+@media (max-width: 768px) {
+  .header1 {
+    height: 50px;
+    padding: 0 15px;
+  }
+
+  .sidebar {
+    top: 0;
+    width: 200px;
+    height: 100vh;
+    padding: 70px 20px 25px; /* adjust spacing under header */
+    transform: translateX(-100%);
+  }
+
+  .sidebar.show {
+    transform: translateX(0);
+  }
+
+  .main {
+    margin-left: 0 !important;
+    margin-top: 50px;
+    width: 100%;
+  }
+}
+
+/*logo postion csss start*/
+/*logo postion csss start*/
+/* Sidebar padding to allow space for logo */
+.sidebar {
+    padding-top: 20px; /* space before menu */
+}
+
+/* Logo inside sidebar */
+.logo1 {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* or flex-start if you want left-aligned */
+    margin-bottom: 30px;     /* space between logo & menu */
+}
+
+.logo1 img {
+    width: 140px; /* adjust as needed */
+    height: auto;
+    object-fit: contain;
+    border-radius: 6px; /* optional */
+}
+
+
+/************************/
+/* Logo inside sidebar, slightly below top */
+.logo1 {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* use flex-start if you want left-aligned */
+    margin-top: 20px;   /* space from header */
+    margin-bottom: 25px; /* space below logo before menu */
+}
+
+.logo1 img {
+    width: 140px;       /* adjust as needed */
+    height: auto;
+    object-fit: contain;
+}
+
+
+/*logo postion csss end*/

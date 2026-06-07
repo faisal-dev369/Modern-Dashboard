@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ADIFYX - Dashboard</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+   <!-- Font Awesome Icon CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+  <!-- Custom CSS -->
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <div class="header">
+
+    <div class="circle green" title="Call">
+      <svg viewBox="0 0 24 24"><path d="M20 4.5A9.97 9.97 0 0 0 12 2C6.48 2 2 6.48 2 12a9.97 9.97 0 0 0 2.91 7.09L4 22l3.17-.92A9.97 9.97 0 0 0 12 22c5.52 0 10-4.48 10-10 0-2.65-1.03-5.18-2.87-7.03L20 4.5zM12 20a8 8 0 0 1-4.24-1.18l-.3-.18-1.9.55.54-1.89-.19-.3A8 8 0 1 1 12 20zm4.54-5.4c-.25-.13-1.47-.72-1.7-.8s-.4-.12-.57.13-.66.8-.82.97-.3.2-.55.07a6.61 6.61 0 0 1-1.94-1.2A7.46 7.46 0 0 1 9.16 11c-.15-.25 0-.38.11-.5.11-.11.25-.3.37-.45s.16-.25.24-.41c.08-.16.04-.3-.02-.42-.07-.13-.57-1.37-.78-1.89-.2-.48-.4-.42-.57-.43l-.48-.01c-.16 0-.42.06-.65.31s-.85.83-.85 2.02.87 2.35 1 2.51c.12.17 1.71 2.6 4.13 3.64.58.25 1.04.4 1.4.51.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18s-.22-.17-.47-.3z"/></svg>
+    </div>
+
+    <!-- 2. Spark -->
+    <div class="circle blue" title="Spark">
+      <svg viewBox="0 0 24 24"><path d="M12 2l1.9 4.2L18 8l-4.2 1.9L12 14l-1.9-4.2L6 8l4.2-1.8L12 2z"/></svg>
+    </div>
+
+    <!-- 3. Megaphone -->
+    <div class="circle blue" title="Announcement">
+      <svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 5V5l-5 5H4z"/></svg>
+      <span class="dot"></span>
+    </div>
+
+    <!-- 4. Bell -->
+    <div class="circle blue" title="Notification">
+      <svg viewBox="0 0 24 24"><path d="M12 22a2 2 0 0 0 2-2H10a2 2 0 0 0 2 2zm6-6V11c0-3.07-1.63-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.63 5.36 6 7.92 6 11v5l-1.7 1.7A1 1 0 0 0 5 20h14a1 1 0 0 0 .7-1.7L18 16z"/></svg>
+    </div>
+
+    <!-- 5. Help -->
+    <div class="circle blue" title="Help">
+      <svg viewBox="0 0 24 24"><path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm-.88-5h1.76v-1.75h-1.76V15zM12 7a2 2 0 0 0-2 2h1.5a.5.5 0 1 1 1 0c0 .5-.5.75-1 1.25-.75.75-1.5 1.25-1.5 2.75h1.5c0-.75.5-1.25 1-1.75.75-.75 1.5-1.25 1.5-2.75A2 2 0 0 0 12 7z"/></svg>
+    </div>
+
+    <!-- 6. Profile -->
+    <div class="circle blue" title="Profile">
+      <svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z"/></svg>
+    </div>
+    
+    
+  </div>
+  <!-- <div class="app d-flex"> -->
+    <!-- SIDEBAR -->
+    <aside class="sidebar d-flex flex-column">
+      <!-- logo start -->
+      <div class="logo1">
+      <img src="image/new.png" alt="Company Logo">
+      </div>
+      <!-- logo end -->
+
+       <!-- search box start -->
+
+        <div class="location-box">
+        <h4>American Farmin...</h4>
+        <p>Rathdrum, ID</p>
+        </div>
+
+       <div class="search-container">
+       <i class="fa fa-search search-icon"></i>
+        <input type="text" placeholder="Search     ctrl + K">
+        <!-- <i class="fa fa-user profile-icon"></i> -->
+        </div> 
+
+      <!-- search box end -->
+
+      <!-- <div class="profile-chip d-flex align-items-center">
+        <div class="avatar">
+          <img src="images/avatar-placeholder.png" alt="avatar">
+        </div>
+        <div class="profile-info">
+          <div class="name">American Farming</div>
+          <div class="loc">Rothdrum, ID</div>
+        </div>
+      </div> -->
+
+      <nav class="nav flex-column mt-3">
+        <a href="#" class="nav-link"><i class="fa-solid fa-rocket me-2"></i> Launch Pad</a>
+        <a href="#" class="nav-link active"><i class="fa-solid fa-chart-pie me-2"></i> Dashboard</a>
+        <a href="#" class="nav-link"><i class="fa-regular fa-message me-2"></i> Conversations</a>
+        <a href="#" class="nav-link"><i class="fa-regular fa-calendar me-2"></i> Calendars</a>
+        <a href="#" class="nav-link"><i class="fa-solid fa-address-book me-2"></i> Contacts</a>
+        <a href="#" class="nav-link"><i class="fa-solid fa-diagram-project me-2"></i> Opportunities</a>
+        <a href="#" class="nav-link"><i class="fa-solid fa-credit-card me-2"></i> Payments</a>
+
+        <div class="divider"></div>
+        
+
+        <a href="#" class="nav-link"><i class="fa-solid fa-bullhorn me-2"></i> Marketing</a>
+        <a href="#" class="nav-link"><i class="fa-solid fa-robot me-2"></i> Automation</a>
+        <a href="#" class="nav-link"><i class="fa-solid fa-globe me-2"></i> Sites</a>
+        <a href="#" class="nav-link"><i class="fa-solid fa-user-friends me-2"></i> Memberships</a>
+        <a href="#" class="nav-link"><i class="fa-solid fa-photo-film me-2"></i> Media Storage</a>
+        <a href="#" class="nav-link"><i class="fa-solid fa-star me-2"></i> Reputation</a>
+        <a href="#" class="nav-link"><i class="fa-solid fa-chart-line me-2"></i> Reporting</a>
+        <a href="#" class="nav-link"><i class="fa-solid fa-gear me-2"></i> Settings</a>
+      </nav>
+
+    
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main flex-grow-1">
+      <div class="topbar d-flex align-items-center justify-content-between mb-3">
+        <div>
+          <!-- HTML -->
+         <!--  <button style="display:flex; align-items:center; width:200px; padding:10px; border:none; background-color:#1e90ff; color:white; cursor:pointer; border-radius:5px;">
+          <span style="display:inline-block; width:24px; height:24px; background-color:white; border-radius:3px; margin-right:10px;"></span>
+          <span>Dashboard</span>
+        </button> -->
+
+
+          <h2 class="mb-0">Dashboard</h2>
+          <small class="text-muted">+ Quick Filters</small>
+        </div>
+        
+
+
+
+        <div class="d-flex align-items-center gap-2">
+          <div class="date-range d-flex align-items-center">
+            <i class="fa-regular fa-calendar"></i>
+            <input id="dateInput" class="form-control border-0 ms-2" value="2025-09-02 → 2025-10-02">
+          </div>
+
+          <button id="editBtn" class="btn btn-light"><i class="fa-solid fa-pen-to-square"></i></button>
+          <button class="btn btn-light vertical-dots">
+                        <span>.</span>
+                        <span>.</span>
+                        <span>.</span>
+          </button>
+
+          <!-- <button class="btn btn-light"><i class="fa-regular fa-bell"></i></button> -->
+          <!-- <button class="btn btn-light"><i class="fa-regular fa-user"></i></button> -->
+        </div>
+      </div>
+
+      <div class="container-fluid px-0">
+        <div class="row gx-3">
+         
+
+          <div class="col-12 col-lg-9">
+            <!-- top 3 cards -->
+
+            <div class="cards-row d-grid gap-3">
+              <div class="panel">
+                <div class="head d-flex justify-content-between align-items-center">
+                  <strong>Opportunity Status</strong>
+                  <select class="small-select form-select form-select-sm" id="select1">
+                    <option>All Pipelines</option>
+                    <option>Pipeline 1</option>
+                    <option>Pipeline 2</option>
+                  </select>
+                </div>
+                <div class="no-data text-center"><i class="fa-solid fa-magnifying-glass"></i> &nbsp; No Data Found</div>
+              </div>
+
+              <div class="panel">
+                <div class="head d-flex justify-content-between align-items-center">
+                  <strong>Opportunity Value</strong>
+                  <select class="small-select form-select form-select-sm" id="select2">
+                    <option>All Pipelines</option>
+                  </select>
+                </div>
+                <div class="no-data text-center"><i class="fa-solid fa-magnifying-glass"></i> &nbsp; No Data Found</div>
+              </div>
+
+              <div class="panel">
+                <div class="head d-flex justify-content-between align-items-center">
+                  <strong>Conversion</strong>
+                  <select class="small-select form-select form-select-sm" id="select3">
+                    <option>All Pipelines</option>
+                  </select>
+                </div>
+
+                <div class="conv-center text-center">
+                  <div class="conv-number" id="convAmount">$0</div>
+                  <div class="conv-green" id="convTrend">+0% vs Last 31 Days</div>
+
+                  <div class="progress-ring mx-auto" id="convRing" aria-hidden="true">
+                    <div id="convPct">0%</div>
+                  </div>
+                  <div class="muted-text">Won revenue <strong id="wonRev">$0</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- lower grid -->
+            <div class="lower-grid d-grid gap-3 mt-3">
+              <div class="panel">
+                <div class="head d-flex justify-content-between align-items-center">
+                  <strong>Funnel</strong>
+                  <select class="small-select form-select form-select-sm" id="select4">
+                    <option>No pipeline available</option>
+                  </select>
+                </div>
+                <div>
+                  <div class="funnel-number">$0</div>
+                  <div class="percent-up">↑0%</div>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="head d-flex justify-content-between align-items-center">
+                  <strong>Stage Distribution</strong>
+                  <select class="small-select form-select form-select-sm" id="select5">
+                    <option>No pipeline available</option>
+                  </select>
+                </div>
+                <div class="no-data text-center"><i class="fa-solid fa-magnifying-glass"></i> &nbsp; No Data Found</div>
+              </div>
+            </div>
+
+          </div> <!-- col-lg-9 -->
+        </div> <!-- row -->
+      </div> <!-- container -->
+    </main>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="js/main.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

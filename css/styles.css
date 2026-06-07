@@ -1,0 +1,1038 @@
+:root {
+  --sidebar-w: 260px;
+  --accent1: deepskyblue;
+  --accent2: mediumpurple;
+  --card-bg: white;
+  --muted: slategray;
+  --text-dark: #223;
+}
+
+/* Reset & Base */
+* { box-sizing: border-box; margin:0; padding:0; }
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: #f4f7fb;
+  color: var(--text-dark);
+}
+
+/* Layout */
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: var(--sidebar-w);
+  color: white;
+  background: linear-gradient(to right, var(--accent1), var(--accent2));
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  z-index: 10;
+}
+
+.brand {
+  font-weight: 800;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px;
+}
+
+/* Nav */
+.nav {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 10px;
+}
+
+.nav-link {
+  color: white;
+  font-weight: 600;
+  padding: 10px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-link.active {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Header */
+.header {
+  position: fixed;
+  left: var(--sidebar-w);
+  top: 0;
+  right: 0;
+  height: 70px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  color: #333;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+  z-index: 5;
+}
+
+/* Main */
+.main {
+  flex: 1;
+  margin-left: var(--sidebar-w);
+  margin-top: 80px;
+  padding: 24px;
+}
+
+/* Cards */
+.cards-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.panel {
+  background: var(--card-bg);
+  border-radius: 10px;
+  padding: 18px;
+  min-height: 160px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  border: 1px solid #eef6ff;
+  width: 100%;
+}
+
+.panel .head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--accent1);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px 6px 0 0;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+/* Conversion Ring */
+.progress-ring {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent1) 0deg, #e8f1ff 0deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px auto;
+  border: 6px solid #f5f9ff;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* Funnel & Lower Grid */
+.lower-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.funnel-number {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.percent-up {
+  color: green;
+  font-weight: 700;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .sidebar {
+    display: none;
+  }
+  .header {
+    left: 0;
+  }
+  .main {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .cards-row, .lower-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Sidebar */
+.sidebar {
+  width: var(--sidebar-w);
+  color: white;
+  background: linear-gradient(to right, var(--accent1), var(--accent2));
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  border-right: none;          /* কোনো ডান পাশে লাইন না থাকে */
+  box-shadow: none;            /* shadow থাকলেও sidebar-border দেখা যাবে না */
+  z-index: 10;
+}
+
+/* Header */
+.header {
+  position: fixed;
+  left: var(--sidebar-w);
+  top: 0;
+  right: 0;
+  height: 70px;
+  background: linear-gradient(to right, var(--accent1), var(--accent2)); /* একদম sidebar রঙের মতো */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  color: white;
+  box-shadow: none;           /* কোনো shadow না থাকে */
+  border-left: none;          /* left border বাদ */
+  z-index: 5;
+}
+
+
+ body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+  }
+
+  /* Header + Sidebar container */
+  .app-container {
+    display: flex;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 280px; /* sidebar width */
+    background: linear-gradient(to bottom, deepskyblue, mediumpurple); /* color grading */
+    color: white;
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  /* Logo */
+  .logo {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 40px;
+
+  }
+
+  /* Header */
+  .header {
+    flex: 1;
+    background: linear-gradient(to right, deepskyblue, mediumpurple); /* same color grading */
+    color: white;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    box-sizing: border-box;
+  }
+
+  /* Content area */
+  .content {
+    flex: 1;
+    padding: 20px;
+  }
+
+ /*new css*/
+ .header {
+  background: linear-gradient(to right, deepskyblue, mediumpurple);
+  color: white;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* logo left, avatar right */
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.header .logo {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.sidebar .nav-link {
+  margin-top: 70px; /* প্রতিটি menu item এর আগে 20px gap */
+  margin-top: 6px; /* আগে যদি বেশি থাকে (যেমন 20px বা 70px), এখন কমানো হলো */
+  padding: 8px 12px; /* একটু compact look */
+}
+/* Profile (logo + name + location) নিচে নামানোর জন্য */
+.profile-chip {
+  margin-top: 140px; /* উপরের দিক থেকে 30px নিচে নামবে */
+}
+/*logo css start*/
+.logo1 {
+  display: flex;
+  align-items: center;  /* vertically center the image */
+  justify-content: flex-start;  /* push to left */
+  padding: 10px 20px;
+}
+
+.logo1 img {
+  width: 150px;   /* control logo size */
+  height: auto;
+}
+
+/*logo css end*/
+
+/*search box css start*/
+  body {
+  background: #f4f7fb; /* আগের light gray / white-ish background */
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  margin: 0;
+  padding: 0;
+}
+
+.main {
+  background: #f4f7fb; /* light background, আগের মতো white-ish */
+  margin-left: var(--sidebar-w);
+  margin-top: 90px;
+  margin-right: 90px;
+  padding: 20px;
+
+}
+
+
+
+/**/
+
+/*seaech box css start*/
+
+/* Top Label Box */
+.location-box {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  padding: 8px 18px;
+  color: white;
+  text-align: left;
+  width: 230px;
+  backdrop-filter: blur(6px);
+  margin-bottom: 15px;
+}
+
+.location-box h4 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.location-box p {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+
+.search-container {
+  background: white;
+  border-radius: 25px;
+  padding: 8px 15px;
+  width: 230px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+.search-container input {
+  border: none;
+  outline: none;
+  flex: 1;
+  font-size: 14px;
+  padding: 6px 10px;
+  border-radius: 25px;
+  color: #333;
+}
+
+.search-container input::placeholder {
+  color: #888;
+}
+
+.search-icon, .profile-icon {
+  font-size: 18px;
+  color: #555;
+  cursor: pointer;
+}
+
+.search-icon {
+  margin-right: 8px;
+}
+
+.profile-icon {
+  margin-left: 8px;
+}
+/*search box css end*/
+
+
+
+
+
+/*panel new 100% width and height set up*/
+
+
+
+/* 🌐 Base setup */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: #f4f7fb;
+  color: var(--text-dark, #222);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* 🧱 Bootstrap container override */
+.container, .row, .col-lg-9 {
+  max-width: 100% !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* 🔹 Cards row & lower grid */
+.cards-row,
+.lower-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* responsive grid */
+  gap: 20px;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 20px;
+  box-sizing: border-box;
+  align-items: stretch; /* ✅ প্রতিটি panel একই height হবে */
+}
+
+/* 🎯 Panel Style */
+.panel {
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  background: var(--card-bg, #fff);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  padding: 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;           /* content vertical layout */
+  justify-content: space-between;   /* উপরে header, নিচে content সুন্দর spacing */
+  align-items: stretch;             /* content গুলো পুরো width নেবে */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover effect (optional for beauty) */
+.panel:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* 🏷️ Header part */
+.panel .head {
+  font-size: 18px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+/* Select box small fix */
+.small-select {
+  width: auto;
+  min-width: 120px;
+  font-size: 14px;
+}
+
+/* 📊 Content section */
+.panel .no-data,
+.panel .conv-center,
+.panel .funnel-number {
+  flex: 1;                         /* ✅ content vertical space fill করবে */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* Large numbers */
+.panel .funnel-number,
+.panel .conv-number {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* Subtext / muted */
+.panel .muted-text,
+.panel .sub-text {
+  font-size: 15px;
+  color: var(--muted, #667);
+  margin-top: 8px;
+}
+
+/* Up/Down percentage */
+.panel .percent-up {
+  color: green;
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+/* Progress ring center alignment fix */
+.progress-ring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px 0;
+}
+
+/*panel new 100% width and height set up endhh8**************************************8*/
+
+<style>
+.vertical-dots-sidebar {
+  display: flex;
+  flex-direction: column;     /* dots vertical */
+  align-items: center;
+  justify-content: center;
+  width: 36px;                /* mini button size */
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;         /* circular */
+  border: 1px solid #ccc;
+  background: #f8f9fa;
+  cursor: pointer;
+  font-size: 16px;            /* dot size */
+  line-height: 1;
+  transition: all 0.2s ease;
+}
+
+.vertical-dots-sidebar span {
+  display: block;
+  margin: 0;                  /* gap = 0 */
+  line-height: 1;             /* stacked tightly */
+}
+
+.vertical-dots-sidebar:hover {
+  background: #e0e0e0;        /* subtle hover */
+  transform: translateY(-2px);
+  box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+}
+
+.vertical-dots-sidebar:active {
+  background: #d0d0d0;        /* pressed effect */
+  transform: translateY(0);
+  box-shadow: none;
+}
+</style>
+
+/*dashboard button*********************************************/
+
+/* hear logo CSS start..................... */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fff;
+}
+
+/* Header */
+.header {
+  background-color: #9333ff;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 12px 25px;
+  gap: 12px;
+}
+
+/* Common Circle Style */
+.circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+}
+
+/* Colors */
+.green { background-color: #25D366; }
+.blue { background-color: #007bff; }
+.white-border {
+  border: 2px solid white;
+  background-color: transparent;
+}
+
+/* Notification Dot */
+.dot {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 8px;
+  height: 8px;
+  background-color: #34c759;
+  border-radius: 50%;
+  border: 2px solid white;
+}
+
+/* SVG icons */
+.circle svg {
+  width: 18px;
+  height: 18px;
+  fill: white;
+}
+
+/* Hover */
+.circle:hover {
+  transform: scale(1.1);
+  transition: 0.2s;
+}
+
+/* 🔹 Responsive Design */
+@media (max-width: 768px) {
+  .header {
+    justify-content: space-around;
+    padding: 10px 15px;
+    gap: 8px;
+  }
+
+  .circle {
+    width: 32px;
+    height: 32px;
+  }
+
+  .circle svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 10px;
+  }
+
+  .circle {
+    width: 28px;
+    height: 28px;
+  }
+
+  .circle svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+
+
+
+
+:root {
+  --accent1: #A236ED; /* vivid purple */
+  --accent2: #B25BFF; /* optional lighter variant for gradient */
+}
+
+/* Body */
+body {
+  background: linear-gradient(180deg, var(--accent1), var(--accent2));
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: white; /* text color, adjust if needed */
+  margin: 0;
+  padding: 0;
+}
+
+/* Sidebar */
+.sidebar {
+  background: linear-gradient(to bottom, var(--accent1), var(--accent2));
+  color: white;
+}
+
+/* Header */
+.header {
+  background: linear-gradient(to right, var(--accent1), var(--accent2));
+  color: white;
+}
+
+
+/* Body ব্যাকগ্রাউন্ড আগের মতো */
+body {
+  background: #f4f7fb; /* আগের light gray / white-ish background */
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: var(--text-dark);
+  margin: 0;
+  padding: 0;
+}
+
+/* sidebar, header, cards, panels সব আগের মতো থাকবে */
+/* কোনো পরিবর্তন প্রয়োজন নেই */
+
+
+/* Rabulax logo */
+.logo1 img {
+  width: 200px;   /* আগের থেকে বড়, প্রয়োজনে আরও বড় করতে পারো */
+  height: auto;   /* উচ্চতা স্বয়ংক্রিয় যাতে aspect ratio ঠিক থাকে */
+  display: block;
+  position: left;
+}
+
+/*new color adjust*/
+
+:root {
+  --sidebar-w: 260px;
+  --skyblue: #00BFFF;
+  --deeppurple: #800080;
+}
+
+/* Sidebar */
+.sidebar {
+  width: var(--sidebar-w);
+  color: white;
+  background: linear-gradient(to bottom, var(--skyblue), var(--deeppurple));
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  z-index: 10;
+  border-right: none;
+  box-shadow: none;
+}
+
+/* Header */
+.header {
+  position: fixed;
+  left: var(--sidebar-w);
+  top: 0;
+  right: 0;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  box-sizing: border-box;
+  color: white;
+  z-index: 5;
+  /* Gradient left-to-right */
+  background: linear-gradient(to right, var(--skyblue) 0%, var(--deeppurple) 100%);
+}
+
+/* Header & sidebar join point */
+.header::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--sidebar-w);
+  height: 100%;
+  background-color: var(--skyblue); /* seamless join */
+  z-index: 4;
+}
+
+
+
+/* Header */
+.header {
+  position: fixed;
+  left: var(--sidebar-w);
+  top: 0;
+  right: 0;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* menu right side-এ থাকবে */
+  padding: 0 20px;
+  box-sizing: border-box;
+  color: white;
+  z-index: 5;
+  background: linear-gradient(to right, var(--skyblue), var(--deeppurple));
+}
+
+/* Seamless join for header & sidebar */
+.header::before {
+  content: "";
+  position: absolute;
+  left: -260px; /* sidebar width */
+  top: 0;
+  width: var(--sidebar-w);
+  height: 100%;
+  background: var(--skyblue); /* sidebar & header মিলনের জায়গা skyblue */
+  z-index: 4;
+}
+
+
+
+/*inal Polished CSS (Purple → Pink Theme Dashboard) css start*/
+
+
+:root {
+  --sidebar-w: 260px;
+  --purple: #8E2DE2;
+  --pink: #FF6FD8;
+  --card-bg: white;
+  --text-dark: #222;
+  --muted: #666;
+}
+
+/* Reset */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  background: #F9F9FB; /* light main background */
+  color: var(--text-dark);
+}
+
+/* Layout */
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: var(--sidebar-w);
+  background: linear-gradient(to bottom, var(--purple), var(--pink));
+  color: white;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+  border-right: none;
+  box-shadow: none;
+}
+
+/* Brand/Logo */
+.logo1 {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 20px;
+}
+.logo1 img {
+  width: 180px;
+  height: auto;
+}
+
+/* Nav links */
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 20px;
+}
+.nav-link {
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+.nav-link.active {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Header */
+.header {
+  position: fixed;
+  left: var(--sidebar-w);
+  top: 0;
+  right: 0;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 20px;
+  background: linear-gradient(to right, var(--purple), var(--pink));
+  color: white;
+  z-index: 5;
+}
+
+/* Main content */
+.main {
+  flex: 1;
+  margin-left: var(--sidebar-w);
+  margin-top: 90px;
+  padding: 24px;
+  background: #F9F9FB;
+}
+
+/* Card Grid */
+.cards-row, .lower-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* Panels / Cards */
+.panel {
+  background: linear-gradient(to bottom, #C9A7EB, #EAD9FF);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  padding: 20px;
+  color: var(--text-dark);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: 0.2s;
+}
+.panel:hover {
+  transform: translateY(-4px);
+}
+
+/* Panel header */
+.panel .head {
+  font-weight: 700;
+  color: var(--purple);
+  margin-bottom: 12px;
+}
+
+/* Number/Text */
+.panel .funnel-number {
+  font-size: 28px;
+  font-weight: 800;
+}
+.panel .percent-up {
+  color: green;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+/* Search box */
+.search-container {
+  background: white;
+  border-radius: 25px;
+  padding: 8px 15px;
+  width: 230px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+.search-container input {
+  border: none;
+  outline: none;
+  flex: 1;
+  font-size: 14px;
+  padding: 6px 10px;
+  border-radius: 25px;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .sidebar {
+    display: none;
+  }
+  .header {
+    left: 0;
+  }
+  .main {
+    margin-left: 0;
+  }
+}
+
+/*inal Polished CSS (Purple → Pink Theme Dashboard) css end*/
+
+
+/*logo position css start*/
+  /* Sidebar logo নিচে নামানো */
+.logo1 {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 20px;
+  margin-top: 50px; /* ✅ header height অনুযায়ী নিচে নামানো হয়েছে */
+}
+
+.logo1 img {
+  width: 180px;
+  height: auto;
+}
+
+
+/*logo position css end*/
+
+/* Header icon Gradient css start*/
+
+/* Header same as before */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 30px;
+  color: #fff;
+  background: linear-gradient(135deg, #8E2DE2 0%, #FF6FD8 100%);
+  z-index: 20; /* একটু বাড়ানো */
+  border: none;
+  box-shadow: none;
+}
+
+/* ✅ Header icons (fixed visibility + hover background) */
+.header .icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.15); /* visible transparent bg */
+  color: white;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+  z-index: 21; /* gradient এর ওপরে রাখলাম */
+}
+
+.header .icon:hover {
+  background: rgba(255, 255, 255, 0.3); /* hover effect */
+  transform: scale(1.05);
+}
+
+/* Header icon Gradient css end*/
+
+
+
+
